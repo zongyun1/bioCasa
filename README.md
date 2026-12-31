@@ -69,7 +69,7 @@ bash policy/ACT/train.sh make_medium 0                   # on GPU 0; DP works th
 bash policy/eval.sh ACT make_medium 0                    # 50 episodes on unseen seeds
 ```
 
-There are also interfaces for π0, Harness-VLA and LoopWAM, which have not been evaluated yet. [`policy/README.md`](policy/README.md) lists what works. To connect your own method, copy `policy/Your_Policy/`. Seeds from 1000 on are for evaluation only.
+There are also interfaces for π0, Harness-VLA and LoopWAM, which have not been evaluated yet. Policies see three camera images, 8 state values and the instruction, and return 11 action values at 20 Hz (`scripts/policy_io.py`). To connect your own method, copy `policy/Your_Policy/`. Seeds from 1000 on are for evaluation only.
 
 ## Add a task
 
