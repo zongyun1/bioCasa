@@ -32,7 +32,7 @@ class Model:
     def __init__(self, model, max_calls, max_usd):
         self.cli, model = os.environ.get("LLM_CLI"), model or os.environ.get("LLM_MODEL")
         if not self.cli or not model:
-            raise RuntimeError("no language model: set LLM_CLI and LLM_MODEL, see README.md")
+            raise RuntimeError("no language model: set LLM_CLI (command-line client) and LLM_MODEL")
         self.model, self.max_calls, self.max_usd, self.calls, self.usd = model, int(max_calls), float(max_usd), 0, 0.
 
     def __call__(self, text, images):

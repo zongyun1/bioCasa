@@ -1,6 +1,6 @@
 vla: pi0                  # folder in policy/ that holds the frozen VLA; empty: analytic primitives only
 vla_ckpt: null            # its checkpoint; also taken from --ckpt
-model: null               # the planner; empty: $LLM_MODEL. Called through $LLM_CLI, see the main README. Calls may cost money
+model: null               # the planner; empty: $LLM_MODEL. Called through $LLM_CLI. Calls may cost money
 max_turns: 30             # planner calls per episode
 max_calls: 200            # planner calls per run of eval_policy.py; the run stops with an error when a limit is reached
 max_usd: 5

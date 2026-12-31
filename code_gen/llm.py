@@ -2,7 +2,7 @@
 import json, os, re, subprocess, threading, time
 from . import store
 
-CLI, MODEL = os.environ.get("LLM_CLI", ""), os.environ.get("LLM_MODEL", "")          # the command-line client of a language model, see README.md
+CLI, MODEL = os.environ.get("LLM_CLI", ""), os.environ.get("LLM_MODEL", "")          # the command-line client of a language model
 RUN = f"{time.time():.0f}"                                                   # one server start = one run
 LIMIT = dict(calls=int(os.environ.get("STUDIO_MAX_CALLS", 40)), usd=float(os.environ.get("STUDIO_MAX_USD", 2)))
 _used = dict(calls=0, usd=0.); _lock = threading.Lock()
@@ -25,7 +25,7 @@ def skill(name):
 def ask(system, prompt, schema, purpose):
     """Returns (answer dict, usd)."""
     if not CLI or not MODEL:
-        raise RuntimeError("no language model: set LLM_CLI and LLM_MODEL, see README.md")
+        raise RuntimeError("no language model: set LLM_CLI (command-line client) and LLM_MODEL")
     with _lock:
         if _used["calls"] >= LIMIT["calls"] or _used["usd"] >= LIMIT["usd"]:
             raise BudgetError(f"limit of this run reached: {_used['calls']} calls, ${_used['usd']:.2f}")
