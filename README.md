@@ -122,7 +122,3 @@ Studio calls a language model through a command-line client, which may cost mone
 | `policy/` | training and evaluation of policies |
 | `scripts/` | collect, export, evaluate, render, score |
 | `code_gen/` | BioCASA Studio |
-
-## Credits
-
-Instruments: [SimReady Lab Instruments](https://huggingface.co/datasets/antoniocao/bio-lab-simready-101) by antoniocao, CC BY 4.0, modified in code when a lab is built. Robot: Franka Emika Panda from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), Apache 2.0. The folder structure follows [RoboTwin](https://github.com/RoboTwin-Platform/RoboTwin); no RoboTwin code is included.
