@@ -1,0 +1,6 @@
+# A quick look: one laboratory, two episodes per task.
+layouts: [galley]
+styles: cycle
+seeds: 0-1
+jobs: 2
+time_limit: 60

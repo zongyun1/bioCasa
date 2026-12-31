@@ -1,0 +1,6 @@
+# The runs in the paper: 15 tasks x 7 layouts x 20 seeds = 2100 attempts.
+layouts: all
+styles: cycle
+seeds: 100-119
+jobs: 4
+time_limit: 60

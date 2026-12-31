@@ -1,0 +1,7 @@
+# simulator environment (Python 3.12)
+mujoco==4.2.0
+numpy==2.6.0
+pillow==13.0.0
+PyYAML==6.0.5
+huggingface_hub==2.9.0     # only for assets/_download.py
+# ffmpeg must be installed for videos

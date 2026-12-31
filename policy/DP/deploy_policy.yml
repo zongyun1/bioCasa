@@ -1,0 +1,4 @@
+ckpt: null                # .../checkpoints/last/pretrained_model
+n_action_steps: 0         # 0: as trained. Smaller values look at new images more often
+num_inference_steps: 0    # denoising steps, 0: as trained; ACT ignores it
+device: cuda

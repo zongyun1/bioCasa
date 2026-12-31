@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BioCASA Studio</title>
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#1c2523;--mute:#5d6966;--line:#d8dedb;--go:#17614f;--go2:#e3efeb;--warn:#9a5b06;--warn2:#fbf0dd;--bad:#a12c22;--bad2:#fae9e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 14px}button:hover:not(:disabled){border-color:var(--mute)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+header{background:#fff;border-bottom:1px solid var(--line)}.in{max-width:1360px;margin:0 auto;padding:14px 20px}
+.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}h1{font-size:20px;margin:0;flex:1}.top label{color:var(--mute);font-size:14px}.top input{width:130px;margin-left:6px;padding:4px 8px;border:1px solid var(--line);border-radius:6px}
+#pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}#pipe button{text-align:left;padding:10px 14px;display:block}#pipe button[aria-pressed=true]{border-color:var(--go);background:var(--go2)}
+#pipe b{display:flex;justify-content:space-between;font-size:16px}#pipe b i{font-style:normal;background:var(--go);color:#fff;border-radius:10px;padding:0 9px;font-size:13px;line-height:22px}#pipe b i.z{background:var(--line);color:var(--mute)}#pipe span{color:var(--mute);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.bar button{padding:3px 12px;font-size:14px}.bar button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:18px;overflow:hidden}.card .b{padding:14px 18px 16px}
+.media{display:grid;grid-template-columns:minmax(0,1fr) 150px;background:#e6eae8}.media .m img,.media .m video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#dfe5e2}.media .t{display:flex;flex-direction:column;gap:6px;padding:6px;overflow:auto}.media .t button{padding:0;border-radius:4px;overflow:hidden;border:2px solid transparent;line-height:0}.media .t button[aria-pressed=true]{border-color:var(--go)}.media .t img{width:100%}.media.one{grid-template-columns:1fr}
+.cap{font-size:13px;color:var(--mute);padding:5px 18px;border-bottom:1px solid var(--line)}
+h2{font-size:18px;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}h2 small{font-weight:400;color:var(--mute);font-size:13px}p{margin:6px 0}
+.tag{font-size:13px;font-weight:400;border-radius:4px;padding:0 8px;background:var(--go2);color:var(--go)}.tag.w{background:var(--warn2);color:var(--warn)}.tag.x{background:var(--bad2);color:var(--bad)}
+.facts{color:var(--mute);font-size:13px}.said{background:var(--warn2);border-radius:6px;padding:8px 12px;margin:8px 0}.err{background:var(--bad2);border-radius:6px;padding:8px 12px;margin:8px 0;font-size:13px;overflow-wrap:anywhere}
+ol.steps{margin:6px 0;padding-left:22px;font-size:14px}ol.steps code{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}.en{font-size:16px}
+textarea{width:100%;min-height:58px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;resize:vertical;margin-top:8px}.act{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.go{background:var(--go);border-color:var(--go);color:#fff}.del{color:var(--bad)}
+details{margin-top:10px;font-size:14px}summary{cursor:pointer;color:var(--mute)}.h{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:10px 0}.h img{width:220px;border-radius:4px;margin:4px 6px 0 0}pre{background:var(--bg);padding:10px;border-radius:6px;overflow:auto;font-size:12px;max-height:320px}
+aside section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}aside h3{margin:0 0 8px;font-size:16px}aside select,aside input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;margin-bottom:8px}aside textarea{margin:0 0 8px}
+.job{border-top:1px solid var(--line);padding:8px 0;font-size:13.5px}.job:first-of-type{border:0}.job p{margin:2px 0;color:var(--mute);font-size:13px;overflow-wrap:anywhere}.job button{padding:0 8px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:3px 0;font-weight:400}th{color:var(--mute)}td:first-child,th:first-child{text-align:left}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:10px;padding:36px;text-align:center;color:var(--mute)}#msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 18px;border-radius:8px;max-width:80vw}#msg:empty{display:none}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}#pipe{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.media{grid-template-columns:1fr}.media .t{flex-direction:row}.media .t button{width:90px;flex:none}}
+</style></head><body>
+<header><div class="in"><div class="top"><h1>BioCASA Studio</h1><label>审阅人<input id="by" placeholder="你的名字" maxlength="40"></label></div><div id="pipe"></div></div></header>
+<main class="in"><div><div class="bar" id="bar"></div><div id="list"></div></div>
+<aside><section><h3>让 agent 提新方案</h3><select id="nk" aria-label="类型"><option value="lab">实验室布局</option><option value="asset">实验仪器</option><option value="task">任务</option></select><select id="nl" aria-label="实验室" hidden></select><textarea id="nb" aria-label="要求" placeholder="想要什么样的？可以不写，由 agent 自己定"></textarea><button class="go" id="ng">开始设计</button></section>
+<section><h3>作业</h3><div id="jobs"></div></section><section><h3>统计</h3><div id="sum"></div></section></aside></main><div id="msg" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),T={lab:'布局',asset:'仪器',task:'任务',demo:'试做'},NEXT={lab:'保留后，agent 为这间实验室写任务',asset:'保留后，agent 设计实验室时可以用它',task:'保留后，机器人在仿真里试做',demo:'保留后，任务进入最终任务集'},
+ST={waiting:['待审',''],failed:['机器检查没通过','x'],unchecked:['还没检查','w'],keep:['已保留',''],revise:['正在重做','w'],delete:['已删除','x']},V={keep:'保留',revise:'要求修改',delete:'删除',undo:'撤销'},
+K={propose_lab:'设计布局',propose_asset:'设计仪器',propose_tasks:'写任务',revise:'按意见重做',demo:'机器人试做',recheck:'重新检查'},JS={queued:'排队中',running:'进行中',done:'完成',failed:'失败',cancelled:'已取消'};
+let S=null,type='lab',view='todo',sig={},pick={},draft={};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),when=t=>new Date(t*1e3).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const by=$('#by');by.value=localStorage.studioBy||'';by.oninput=()=>localStorage.studioBy=by.value;
+let mt;const msg=t=>{$('#msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('#msg').textContent='',5000)};
+async function post(u,x){try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)}),j=await r.json();if(!r.ok){msg(j.error);return false}await load();return true}catch(e){msg('连不上服务，请看看终端里它是否还在运行');return false}}
+const step=s=>({pick_place:`把 <b>${esc(s.object)}</b> 放到`,open:'打开',close:'关上',press:'按下',turn:'转动'})[s.op]+` <code>${esc(s.target||s.part||s.control)}</code>`;
+const src=(c,v,m)=>`/media/${c.id}/v${v.v}/${m.file}?${v.created|0}`;
+function media(c,v){if(!v.media.length)return'';const i=Math.min(pick[c.id]||0,v.media.length-1),m=v.media[i],u=src(c,v,m);
+ return `<div class="media ${v.media.length>1?'':'one'}"><div class="m">${m.file.endsWith('mp4')?`<video src="${u}" controls muted loop playsinline></video>`:`<a href="${u}" target="_blank"><img src="${u}" alt="${esc(m.caption)}"></a>`}</div>${v.media.length>1?`<div class="t">${v.media.map((q,k)=>`<button data-pick="${k}" aria-pressed="${k==i}" title="${esc(q.caption)}"><img src="${src(c,v,q)}" alt="${esc(q.caption)}"></button>`).join('')}</div>`:''}</div><div class="cap">${esc(m.caption)}</div>`}
+function body(c,v){const d=v.data,k=v.check;if(c.type=='lab')return `<p class="facts">房间 ${d.layout.room.slice(0,2).join(' × ')} 米，配色 ${esc(d.style)}${k.places?`，${k.modules} 组家具，${k.places} 个任务可用的位置，机器人能到 ${k.stations} 个工位`:''}</p>`;
+ if(c.type=='asset')return `<p class="facts">${esc(d.spec.name)}${k.size?`，${k.parts.length} 个可动的门盖，${k.controls.length} 个按键或旋钮${k.usable.length?'，顶部可以放东西':''}`:''}</p>`;
+ const o=d.task.objects.map(x=>`${esc(x.id)}（${esc(x.kind)}）在 <code>${esc(x.at)}</code>`).join('；');
+ return `<p class="en" lang="en">${esc(d.task.text)}</p><p class="facts">${esc(d.task.name)}，流程：${esc(d.task.protocol.replace(/[.。]+$/,""))}。实验室：${esc(d.lab.title)}</p><ol class="steps">${d.task.skills.map(s=>`<li>${step(s)}</li>`).join('')}</ol><p class="facts">开始时：${o||'没有要搬的东西'}</p>${c.type=='demo'&&k.steps?`<p class="facts">完成 ${k.steps_done}/${k.steps} 步，仿真 ${k.sim_seconds} 秒，动作重试 ${k.retries} 次</p>`:''}`}
+function history(c){const old=c.versions.slice(0,-1).reverse(),cur=c.versions.at(-1),R=v=>c.reviews.filter(r=>r.v==v).map(r=>`<p><b>${esc(r.by)}</b> ${V[r.verdict]}${r.note?`：${esc(r.note)}`:''} <span class="facts">${when(r.at)}</span></p>`).join('');
+ const rep=v=>v.repairs.length?`<p class="facts">自动修复 ${v.repairs.length} 次，检查器的原话：</p>${v.repairs.map(r=>`<div class="err">${esc(r.error)}</div>`).join('')}`:'';
+ return `<details data-d="h"><summary>经过（${c.versions.length} 个版本，${c.reviews.length} 条审阅）</summary><div class="h"><b>v${cur.v}，当前版本</b> <span class="facts">${when(cur.created)}，$${cur.usd.toFixed(3)}</span>${rep(cur)}${R(cur.v)}</div>${old.map(v=>`<div class="h"><b>v${v.v}</b> <span class="facts">${when(v.created)}，$${v.usd.toFixed(3)}</span><p>${esc(v.changes||v.why)}</p>${v.media.filter(m=>!m.file.endsWith('mp4')).slice(0,3).map(m=>`<a href="${src(c,v,m)}" target="_blank"><img loading="lazy" src="${src(c,v,m)}" alt="${esc(m.caption)}"></a>`).join('')}${rep(v)}${R(v.v)}</div>`).join('')}</details><details data-d="j"><summary>JSON</summary><pre>${esc(JSON.stringify(cur.data,null,1))}</pre></details>`}
+function card(c){const v=c.versions.at(-1),s=ST[c.status],open=['waiting','failed','unchecked'].includes(c.status);
+ return `${media(c,v)}<div class="b"><h2>${esc(v.title)} <span class="tag ${s[1]}">${s[0]}</span><small>${c.id} v${v.v}${v.repairs.length?`，机器自动修过 ${v.repairs.length} 次`:''}</small></h2><p>${esc(v.why)}</p>${v.trigger?`<div class="said"><b>${esc(v.trigger.by)}</b> 对 v${v.trigger.v} 说：${esc(v.trigger.note)}</div>`:''}${v.changes?`<p><b>改了什么：</b>${esc(v.changes)}</p>`:''}${body(c,v)}${v.check.error?`<div class="err">${c.status=='unchecked'?'检查程序自己出了问题，不是方案的错：':''}${esc(v.check.error)}</div>`:''}
+ ${open?`<textarea data-note aria-label="意见" placeholder="意见，例如：过道太窄，把离心机移到水池旁边">${esc(draft[c.id]||'')}</textarea><div class="act"><button class="go" data-v="keep" ${c.status=='waiting'?'':'disabled'} title="${NEXT[c.type]}">保留</button><button data-v="revise">按意见重做</button><button class="del" data-v="delete">删除</button>${c.status=='unchecked'?'<button data-re>重新检查</button>':''}</div>`:['keep','delete'].includes(c.status)?`<div class="act"><button data-v="undo">撤销</button></div>`:''}${history(c)}</div>`}
+const todo=c=>['waiting','failed','unchecked'].includes(c.status),VW={todo:['待审',todo],revise:['正在重做',c=>c.status=='revise'],keep:['已保留',c=>c.status=='keep'],delete:['已删除',c=>c.status=='delete']};
+function render(){const by_=t=>S.cards.filter(c=>c.type==t);
+ $('#pipe').innerHTML=Object.keys(T).map((t,i)=>{const n=by_(t).filter(todo).length;return `<button data-t="${t}" aria-pressed="${t==type}"><b>${i+1}. ${T[t]}<i class="${n?'':'z'}">${n} 待审</i></b><span>${NEXT[t]}</span></button>`}).join('');
+ $('#bar').innerHTML=Object.entries(VW).map(([k,[n,f]])=>`<button data-w="${k}" aria-pressed="${k==view}">${n} ${by_(type).filter(f).length}</button>`).join('');
+ const C=by_(type).filter(VW[view][1]),L=$('#list'),ids=new Set(C.map(c=>c.id));
+ [...L.children].forEach(e=>{if(!ids.has(e.dataset.id))e.remove()});
+ if(!C.length)L.innerHTML=`<div class="empty">${view!='todo'?'这里还没有卡片':type=='task'?'没有待审的任务。保留一间实验室，或在右边选一间让 agent 写':type=='demo'?'没有待审的试做。保留一个任务后，机器人会来试':'没有待审的方案。可以在右边让 agent 提一个'}</div>`;
+ C.forEach((c,i)=>{let e=L.querySelector(`[data-id="${c.id}"]`);const g=JSON.stringify([c.status,c.versions.length,c.versions.at(-1).created,c.reviews.length,pick[c.id]]);
+  if(!e){e=document.createElement('article');e.className='card';e.dataset.id=c.id;sig[c.id]=null}if(L.children[i]!==e)L.insertBefore(e,L.children[i]||null);
+  if(sig[c.id]!==g){const o=[...e.querySelectorAll('details[open]')].map(d=>d.dataset.d);e.innerHTML=card(c);o.forEach(d=>{const q=e.querySelector(`[data-d=${d}]`);if(q)q.open=true});sig[c.id]=g}});
+ $('#jobs').innerHTML=S.jobs.map(j=>`<div class="job"><b>${K[j.kind]}</b> ${esc(j.args.card||j.args.task||j.args.lab||'')} <span class="tag ${{failed:'x',running:'w',queued:'w'}[j.status]||''}">${JS[j.status]}</span> ${j.status=='failed'||j.status=='cancelled'?`<button data-j="${j.id}" data-a="retry">重试</button>`:j.status=='queued'?`<button data-j="${j.id}" data-a="cancel">取消</button>`:''}<p>${esc(j.error||j.log.at(-1)?.text||j.args.note||j.args.brief||'')}</p></div>`).join('')||'<p class="facts">还没有作业</p>';
+ const s=S.summary;$('#sum').innerHTML=`<table><tr><th></th><th>卡片</th><th>版本</th><th>一次通过</th><th>修后通过</th><th>保留</th></tr>${Object.keys(T).map(t=>`<tr><td>${T[t]}</td><td>${s[t].cards}</td><td>${s[t].versions}</td><td>${s[t].first_try}</td><td>${s[t].repaired}</td><td>${s[t].keep}</td></tr>`).join('')}</table><p class="facts">累计 ${s.calls} 次模型调用，$${s.usd.toFixed(2)}。本次启动 ${S.run.calls}/${S.run.max_calls} 次，$${S.run.usd.toFixed(2)}/$${S.run.max_usd}，到上限就停。</p>`;
+ const o=S.cards.filter(c=>c.type=='lab'&&c.status=='keep').map(c=>[c.id,c.versions.at(-1).title]).concat(S.builtin.map((b,i)=>[`${b}/${S.styles[i%S.styles.length]}`,`自带：${b}`])),h=o.map(([a,b])=>`<option value="${a}">${esc(b)}</option>`).join('');if($('#nl').dataset.h!==h){const q=$('#nl').value;$('#nl').innerHTML=h;$('#nl').dataset.h=h;if(o.some(x=>x[0]==q))$('#nl').value=q}}
+async function load(){try{S=await(await fetch('/api/state')).json();render()}catch(e){msg('连不上服务，请看看终端里它是否还在运行')}}
+document.addEventListener('input',e=>{if(e.target.matches('[data-note]'))draft[e.target.closest('.card').dataset.id]=e.target.value});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=b.closest('.card'),id=a?.dataset.id;
+ if(d.t){type=d.t;view='todo';render()}else if(d.w){view=d.w;render()}else if(d.pick){pick[id]=+d.pick;render()}
+ else if(d.v){const c=S.cards.find(c=>c.id==id),note=(draft[id]||'').trim();if(!by.value.trim()){msg('先在右上角写上审阅人');by.focus();return}if(d.v=='revise'&&!note){msg('写一句意见，agent 才知道怎么改');a.querySelector('textarea').focus();return}
+  b.disabled=true;if(await post('/api/review',{card:id,v:c.versions.at(-1).v,verdict:d.v,note:d.v=='undo'?'':note,by:by.value})){delete draft[id];msg({keep:'已保留。'+NEXT[c.type].replace('保留后，',''),revise:'已交给 agent，做好后会以新版本回到待审',delete:'已删除，可以在“已删除”里撤销',undo:'已撤销'}[d.v])}else b.disabled=false}
+ else if('re' in d)post('/api/recheck',{card:id});else if(d.j)post('/api/job',{id:d.j,action:d.a});
+ else if(b.id=='ng'){b.disabled=true;if(await post('/api/propose',{kind:$('#nk').value,lab:$('#nl').value,brief:$('#nb').value})){$('#nb').value='';msg('已排上队，做好后出现在待审里')}b.disabled=false}});
+$('#nk').onchange=()=>$('#nl').hidden=$('#nk').value!='task';
+load();setInterval(load,3000);
+</script></body></html>

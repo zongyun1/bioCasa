@@ -1,0 +1,6 @@
+# Policy evaluation. Layouts and styles take turns over the seeds.
+seeds: 1000-1049        # never used for data
+layouts: [one_wall, galley, l_shape, u_shape, island, peninsula, open_plan]
+styles: [white_modern, sage_oak, walnut_white, maple_black, blue_white, grey_steel]
+step_limit: 2500        # control steps at 20 Hz
+videos: 5               # episodes to record

@@ -1,0 +1,3 @@
+server_url: http://127.0.0.1:7891
+n_action_steps: 16        # executed actions of each predicted chunk of 64
+timeout: 120

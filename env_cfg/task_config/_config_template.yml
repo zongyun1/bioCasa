@@ -1,0 +1,7 @@
+# Copy to NAME.yml, then: bash collect_data.sh TASK NAME
+layouts: all            # all, or a list: one_wall, galley, l_shape, u_shape, island, peninsula, open_plan
+styles: cycle           # cycle (one style per seed), all, or a list: maple_black, blue_white, white_modern, grey_steel, sage_oak, walnut_white
+seeds: 0-9              # object poses and clutter. 0-99 development, 100-119 the paper, 1000 and up policy evaluation only
+jobs: 4                 # parallel processes, about 3 GB of memory each
+time_limit: 60          # seconds of computation per episode
+save_path: null         # default: data/NAME

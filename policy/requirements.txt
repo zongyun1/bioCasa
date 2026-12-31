@@ -1,0 +1,3 @@
+# policy environment (Python 3.12): training, dataset export, evaluation. Keep it separate from the simulator environment.
+lerobot[training,diffusion,pi]==0.7.1
+PyYAML

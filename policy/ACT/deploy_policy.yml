@@ -1,0 +1,3 @@
+ckpt: null                # .../checkpoints/last/pretrained_model
+n_action_steps: 0         # 0: as trained. Smaller values look at new images more often
+device: cuda
