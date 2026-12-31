@@ -1,6 +1,6 @@
 """Closed-loop evaluation of a policy from policy/NAME in the simulator.
 
-  python scripts/eval_policy.py --policy ACT --task make_medium --ckpt PATH [--config default] [--seeds 1000-1049] [--out DIR]
+  python scripts/eval_policy.py --policy ACT --task make_medium --ckpt PATH [--config default] [--seeds 1000-1099] [--out DIR]
   python scripts/eval_policy.py --episode EPISODE.npz --out DIR      test of this script: sends the exported actions of a saved episode, which must succeed
 Two processes: this one holds the policy, a child (SIM_PY, the Python with mujoco) holds the simulator, so both can have their own environment.
 The policy gets no privileged state. Success is the simulator's own check, as for the expert. Output: results.jsonl, summary.json and videos in DIR."""
